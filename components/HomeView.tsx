@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useLanguage } from "./LanguageProvider";
 import { SiteNav } from "./SiteNav";
@@ -20,11 +21,13 @@ export function HomeView({ content, photos }: { content: SiteContentData; photos
 
       <section style={{ position: "relative", height: "94vh", minHeight: 560, background: "var(--deep-ink)" }}>
         {heroImage && (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
+          <Image
             src={heroImage}
             alt=""
-            style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", opacity: 0.82 }}
+            fill
+            loading="eager"
+            sizes="100vw"
+            style={{ objectFit: "cover", opacity: 0.82 }}
           />
         )}
         <div
@@ -104,14 +107,14 @@ export function HomeView({ content, photos }: { content: SiteContentData; photos
                 <Link
                   key={p.id}
                   href={`/exhibition/${p.id}`}
-                  style={{ display: "block", aspectRatio: "4 / 3", overflow: "hidden", background: "var(--surface)" }}
+                  style={{ display: "block", position: "relative", aspectRatio: "4 / 3", overflow: "hidden", background: "var(--surface)" }}
                 >
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
+                  <Image
                     src={p.imageUrl}
                     alt={t(p.titleEn, p.titleEs)}
-                    loading="lazy"
-                    style={{ width: "100%", height: "100%", objectFit: "cover" }}
+                    fill
+                    sizes="(min-width: 1020px) 33vw, (min-width: 640px) 50vw, 100vw"
+                    style={{ objectFit: "cover" }}
                   />
                 </Link>
               ))}

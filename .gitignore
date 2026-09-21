@@ -11,3 +11,7 @@ public/uploads/*
 .claude/*.local.md
 .vercel
 .env*
+
+# local backups of original images (see scripts/resize-images.ts)
+backups/
+.playwright-mcp/

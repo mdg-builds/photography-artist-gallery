@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useLanguage } from "./LanguageProvider";
 import { SiteNav } from "./SiteNav";
@@ -49,12 +50,15 @@ export function ExhibitionView({ content, photos }: { content: SiteContentData; 
                 }}
               >
                 <div style={{ position: "relative", overflow: "hidden", background: "var(--surface)" }}>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
+                  {/* Originals can be several MB; let Next resize them. Intrinsic size is unknown,
+                      so width/height 0 + sizes lets CSS keep the natural aspect ratio. */}
+                  <Image
                     src={p.imageUrl}
                     alt={t(p.titleEn, p.titleEs)}
-                    loading="lazy"
-                    decoding="async"
+                    width={0}
+                    height={0}
+                    sizes="(min-width: 1020px) 33vw, (min-width: 640px) 50vw, 100vw"
+                    loading={i < 3 ? "eager" : "lazy"}
                     style={{ width: "100%", height: "auto", display: "block" }}
                   />
                   <span
