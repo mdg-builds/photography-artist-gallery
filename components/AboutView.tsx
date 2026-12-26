@@ -10,7 +10,7 @@ export function AboutView({ content, bios }: { content: SiteContentData; bios: B
 
   return (
     <>
-      <SiteNav brand={content.brand} />
+      <SiteNav brand={content.brand} donateUrl={content.donateUrl} />
 
       <section className="wrap" style={{ paddingTop: "var(--space-16)", paddingBottom: "var(--space-10)" }}>
         <h1 style={{ fontSize: "clamp(32px, 5vw, 56px)" }}>{t("About", "Acerca de")}</h1>

@@ -40,6 +40,16 @@ model Bio {
   updatedAt DateTime @updatedAt
 }
 
+model Sponsor {
+  id        String   @id @default(cuid())
+  order     Int      @default(0)
+  name      String
+  logoUrl   String
+  linkUrl   String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 // Singleton row (id always 1) holding the editable site-wide copy.
 model SiteContent {
   id             Int      @id @default(1)
@@ -53,5 +63,14 @@ model SiteContent {
   statementEs    String   @default("") @db.Text
   footerCreditEn String   @default("")
   footerCreditEs String   @default("")
+  // The event section is hidden while eventAddress is empty.
+  eventVenue     String   @default("")
+  eventAddress   String   @default("")
+  eventWhenEn    String   @default("")
+  eventWhenEs    String   @default("")
+  // Donate buttons are hidden while donateUrl is null.
+  donateUrl      String?
+  donateTextEn   String   @default("") @db.Text
+  donateTextEs   String   @default("") @db.Text
   updatedAt      DateTime @updatedAt
 }

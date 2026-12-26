@@ -12,7 +12,7 @@ export function ExhibitionView({ content, photos }: { content: SiteContentData; 
 
   return (
     <>
-      <SiteNav brand={content.brand} />
+      <SiteNav brand={content.brand} donateUrl={content.donateUrl} />
 
       <section className="wrap" style={{ paddingTop: "var(--space-16)", paddingBottom: "var(--space-8)" }}>
         <div className="mono" style={{ fontSize: 12, color: "var(--ink-muted)", marginBottom: "var(--space-2)" }}>

@@ -8,6 +8,8 @@ const TABS = [
   { href: "/admin/photos", label: "Photographs" },
   { href: "/admin/content", label: "Home & statement" },
   { href: "/admin/bios", label: "About / bios" },
+  { href: "/admin/event", label: "Event & donations" },
+  { href: "/admin/sponsors", label: "Sponsors" },
   { href: "/admin/settings", label: "Settings" },
 ];
 
@@ -16,7 +18,7 @@ export function AdminNav({ email }: { email: string }) {
 
   return (
     <header style={{ borderBottom: "1px solid var(--divider)", background: "var(--paper)" }}>
-      <div className="wrap" style={{ display: "flex", alignItems: "center", gap: "var(--space-6)", height: 64, flexWrap: "wrap" }}>
+      <div className="wrap" style={{ display: "flex", alignItems: "center", gap: "var(--space-3) var(--space-6)", minHeight: 64, paddingBlock: "var(--space-3)", flexWrap: "wrap" }}>
         <span style={{ fontWeight: 800, fontSize: 15, marginRight: "var(--space-2)" }}>Sin Pedir Permiso</span>
         <nav style={{ display: "flex", gap: "var(--space-5)", marginRight: "auto", flexWrap: "wrap" }}>
           {TABS.map((tab) => (

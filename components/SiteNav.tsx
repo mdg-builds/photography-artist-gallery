@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useLanguage } from "./LanguageProvider";
 
-export function SiteNav({ brand, overHero = false }: { brand: string; overHero?: boolean }) {
+export function SiteNav({ brand, donateUrl = null, overHero = false }: { brand: string; donateUrl?: string | null; overHero?: boolean }) {
   const { lang, setLang, t } = useLanguage();
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
@@ -90,6 +90,12 @@ export function SiteNav({ brand, overHero = false }: { brand: string; overHero?:
           {langToggle}
         </div>
 
+        {donateUrl && (
+          <a href={donateUrl} target="_blank" rel="noopener noreferrer" className="btn btn-sm btn-signal" style={{ whiteSpace: "nowrap" }}>
+            {t("Donate", "Donar")}
+          </a>
+        )}
+
         <button
           type="button"
           className="nav-menu-toggle"
@@ -125,6 +131,7 @@ export function SiteNav({ brand, overHero = false }: { brand: string; overHero?:
       <style>{`
         .nav-menu-toggle { display: none; }
         @media (max-width: 640px) {
+          .nav-row { gap: var(--space-3) !important; }
           .nav-links-desktop { display: none !important; }
           .nav-menu-toggle { display: flex !important; }
         }

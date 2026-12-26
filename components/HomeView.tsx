@@ -5,9 +5,12 @@ import Link from "next/link";
 import { useLanguage } from "./LanguageProvider";
 import { SiteNav } from "./SiteNav";
 import { SiteFooter } from "./SiteFooter";
-import type { Photo, SiteContentData } from "@/lib/types";
+import { EventSection } from "./EventSection";
+import { DonateSection } from "./DonateSection";
+import { SponsorsSection } from "./SponsorsSection";
+import type { Photo, SiteContentData, Sponsor } from "@/lib/types";
 
-export function HomeView({ content, photos }: { content: SiteContentData; photos: Photo[] }) {
+export function HomeView({ content, photos, sponsors }: { content: SiteContentData; photos: Photo[]; sponsors: Sponsor[] }) {
   const { t } = useLanguage();
   const heroImage = content.heroImageUrl || photos[0]?.imageUrl;
   const statement = t(content.statementEn, content.statementEs)
@@ -17,7 +20,7 @@ export function HomeView({ content, photos }: { content: SiteContentData; photos
 
   return (
     <>
-      <SiteNav brand={content.brand} overHero />
+      <SiteNav brand={content.brand} donateUrl={content.donateUrl} overHero />
 
       <section style={{ position: "relative", height: "94vh", minHeight: 560, background: "var(--deep-ink)" }}>
         {heroImage && (
@@ -73,6 +76,8 @@ export function HomeView({ content, photos }: { content: SiteContentData; photos
         </div>
       </section>
 
+      <EventSection content={content} />
+
       <section className="wrap statement-row" style={{ paddingBlock: "var(--space-20)" }}>
         <div style={{ maxWidth: "var(--reading-max)" }}>
           {statement.map((para, i) => (
@@ -127,6 +132,9 @@ export function HomeView({ content, photos }: { content: SiteContentData; photos
           </div>
         </section>
       )}
+
+      <DonateSection content={content} />
+      <SponsorsSection sponsors={sponsors} />
 
       <SiteFooter creditEn={content.footerCreditEn} creditEs={content.footerCreditEs} />
 

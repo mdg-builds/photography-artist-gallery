@@ -47,10 +47,13 @@ async function downscale(file: File): Promise<File> {
  * URL, or null if direct upload isn't available (e.g. local dev with no
  * Blob store configured) — callers should fall back to attaching the raw
  * File to the form and letting the server action handle it in that case.
+ *
+ * Pass keepOriginal for logos: downscaling re-encodes to JPEG, which would
+ * replace a transparent background with white.
  */
-export async function tryDirectUpload(file: File, folder: string): Promise<string | null> {
+export async function tryDirectUpload(file: File, folder: string, { keepOriginal = false } = {}): Promise<string | null> {
   try {
-    file = await downscale(file);
+    if (!keepOriginal) file = await downscale(file);
     const match = file.name.match(/\.[a-zA-Z0-9]+$/);
     const ext = match && ALLOWED_EXTENSIONS.has(match[0].toLowerCase()) ? match[0].toLowerCase() : ".jpg";
     const pathname = `${folder}/${crypto.randomUUID()}${ext}`;

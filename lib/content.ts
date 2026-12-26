@@ -14,6 +14,13 @@ const DEFAULT_SITE_CONTENT = {
   statementEs: "",
   footerCreditEn: "",
   footerCreditEs: "",
+  eventVenue: "",
+  eventAddress: "",
+  eventWhenEn: "",
+  eventWhenEs: "",
+  donateUrl: null as string | null,
+  donateTextEn: "",
+  donateTextEs: "",
   updatedAt: new Date(),
 };
 
@@ -54,6 +61,15 @@ export async function getBios() {
     return await prisma.bio.findMany({ orderBy: { order: "asc" } });
   } catch (error) {
     console.error("getBios failed, returning empty list:", error);
+    return [];
+  }
+}
+
+export async function getSponsors() {
+  try {
+    return await prisma.sponsor.findMany({ orderBy: { order: "asc" } });
+  } catch (error) {
+    console.error("getSponsors failed, returning empty list:", error);
     return [];
   }
 }

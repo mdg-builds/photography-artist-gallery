@@ -25,7 +25,7 @@ export function PhotoView({
 
   return (
     <>
-      <SiteNav brand={content.brand} />
+      <SiteNav brand={content.brand} donateUrl={content.donateUrl} />
 
       <section className="wrap" style={{ paddingTop: "var(--space-12)", paddingBottom: "var(--space-16)" }}>
         <Link href="/exhibition" className="link-underline mono" style={{ fontSize: 12, color: "var(--ink-muted)" }}>
