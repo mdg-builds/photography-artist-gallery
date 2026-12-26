@@ -2,12 +2,14 @@
 
 import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/db";
+import { requireAdmin } from "@/lib/require-admin";
 import { saveImage, removeImage } from "@/lib/storage";
 import { MAX_UPLOAD_BYTES, MAX_UPLOAD_MB } from "@/lib/upload-limits";
 
 export type ContentFormState = { ok: true } | { error: string } | undefined;
 
 export async function saveSiteContent(_prev: ContentFormState, formData: FormData): Promise<ContentFormState> {
+  await requireAdmin();
   const brand = String(formData.get("brand") || "").trim();
   const heroSubtitleEn = String(formData.get("heroSubtitleEn") || "").trim();
   const heroSubtitleEs = String(formData.get("heroSubtitleEs") || "").trim();

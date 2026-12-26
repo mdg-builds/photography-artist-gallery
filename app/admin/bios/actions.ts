@@ -2,12 +2,14 @@
 
 import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/db";
+import { requireAdmin } from "@/lib/require-admin";
 import { saveImage, removeImage } from "@/lib/storage";
 import { MAX_UPLOAD_BYTES, MAX_UPLOAD_MB } from "@/lib/upload-limits";
 
 export type BioFormState = { ok: true } | { error: string } | undefined;
 
 export async function saveBio(_prev: BioFormState, formData: FormData): Promise<BioFormState> {
+  await requireAdmin();
   const id = String(formData.get("id") || "") || null;
   const name = String(formData.get("name") || "").trim();
   const roleEn = String(formData.get("roleEn") || "").trim();
@@ -49,6 +51,7 @@ export async function saveBio(_prev: BioFormState, formData: FormData): Promise<
 }
 
 export async function deleteBio(id: string) {
+  await requireAdmin();
   const existing = await prisma.bio.findUnique({ where: { id } });
   if (!existing) return;
   await prisma.bio.delete({ where: { id } });
@@ -58,6 +61,7 @@ export async function deleteBio(id: string) {
 }
 
 export async function reorderBio(id: string, direction: "up" | "down") {
+  await requireAdmin();
   const bios = await prisma.bio.findMany({ orderBy: { order: "asc" } });
   const idx = bios.findIndex((b) => b.id === id);
   if (idx === -1) return;

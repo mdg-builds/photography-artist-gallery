@@ -2,12 +2,14 @@
 
 import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/db";
+import { requireAdmin } from "@/lib/require-admin";
 import { saveImage, removeImage } from "@/lib/storage";
 import { MAX_UPLOAD_BYTES, MAX_UPLOAD_MB } from "@/lib/upload-limits";
 
 export type PhotoFormState = { ok: true } | { error: string } | undefined;
 
 export async function savePhoto(_prev: PhotoFormState, formData: FormData): Promise<PhotoFormState> {
+  await requireAdmin();
   const id = String(formData.get("id") || "") || null;
   const titleEn = String(formData.get("titleEn") || "").trim();
   const titleEs = String(formData.get("titleEs") || "").trim();
@@ -55,6 +57,7 @@ export async function savePhoto(_prev: PhotoFormState, formData: FormData): Prom
 }
 
 export async function deletePhoto(id: string) {
+  await requireAdmin();
   const existing = await prisma.photo.findUnique({ where: { id } });
   if (!existing) return;
   await prisma.photo.delete({ where: { id } });
@@ -65,6 +68,7 @@ export async function deletePhoto(id: string) {
 }
 
 export async function reorderPhoto(id: string, direction: "up" | "down") {
+  await requireAdmin();
   const photos = await prisma.photo.findMany({ orderBy: { order: "asc" } });
   const idx = photos.findIndex((p) => p.id === id);
   if (idx === -1) return;
