@@ -28,7 +28,7 @@ export function SiteNav({ brand, donateUrl = null, overHero = false }: { brand: 
   const solid = !overHero || scrolled || menuOpen;
 
   const links = [
-    { href: "/exhibition", label: t("Exhibition", "Exposición") },
+    { href: "/exhibition", label: t("Gallery", "Galería") },
     { href: "/about", label: t("About", "Acerca de") },
   ];
 
