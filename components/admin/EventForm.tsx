@@ -23,7 +23,7 @@ export function EventForm({ content }: { content: SiteContentData }) {
     >
       <section>
         <h2 style={{ fontSize: 18, marginBottom: "var(--space-3)" }}>Event</h2>
-        <p style={hint}>Shown on the home page with a link to the map. Leave everything empty to hide it.</p>
+        <p style={hint}>Shown on its own page, opened by the “Visit the exhibition” button on the home page. Leave everything empty to hide it.</p>
         <div style={{ display: "flex", flexDirection: "column", gap: "var(--space-4)" }}>
           <div className="field">
             <label htmlFor="eventVenue">Venue name</label>
@@ -35,12 +35,22 @@ export function EventForm({ content }: { content: SiteContentData }) {
           </div>
           <div style={pair} className="admin-grid">
             <div className="field">
-              <label htmlFor="eventWhenEn">Date and time (English)</label>
+              <label htmlFor="eventWhenEn">Date (English)</label>
               <input id="eventWhenEn" name="eventWhenEn" className="input" defaultValue={content.eventWhenEn} />
             </div>
             <div className="field">
-              <label htmlFor="eventWhenEs">Fecha y horario (español)</label>
+              <label htmlFor="eventWhenEs">Fecha (español)</label>
               <input id="eventWhenEs" name="eventWhenEs" className="input" defaultValue={content.eventWhenEs} />
+            </div>
+          </div>
+          <div style={pair} className="admin-grid">
+            <div className="field">
+              <label htmlFor="eventHoursEn">Hours (English) — one line per day if they vary</label>
+              <textarea id="eventHoursEn" name="eventHoursEn" className="input" rows={3} defaultValue={content.eventHoursEn} />
+            </div>
+            <div className="field">
+              <label htmlFor="eventHoursEs">Horario (español) — una línea por día si varía</label>
+              <textarea id="eventHoursEs" name="eventHoursEs" className="input" rows={3} defaultValue={content.eventHoursEs} />
             </div>
           </div>
         </div>

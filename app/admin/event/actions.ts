@@ -22,12 +22,14 @@ export async function saveEvent(_prev: EventFormState, formData: FormData): Prom
     eventAddress: text("eventAddress"),
     eventWhenEn: text("eventWhenEn"),
     eventWhenEs: text("eventWhenEs"),
+    eventHoursEn: text("eventHoursEn"),
+    eventHoursEs: text("eventHoursEs"),
     donateUrl,
     donateTextEn: text("donateTextEn"),
     donateTextEs: text("donateTextEs"),
   };
-  if (!data.eventAddress && (data.eventVenue || data.eventWhenEn || data.eventWhenEs)) {
-    return { error: "Add the event address too: the event section only appears once it has one." };
+  if (!data.eventAddress && (data.eventVenue || data.eventWhenEn || data.eventWhenEs || data.eventHoursEn || data.eventHoursEs)) {
+    return { error: "Add the event address too: the “Visit the exhibition” button only appears once it has one." };
   }
 
   await prisma.siteContent.upsert({ where: { id: 1 }, create: { id: 1, ...data }, update: data });

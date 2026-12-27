@@ -18,6 +18,8 @@ const DEFAULT_SITE_CONTENT = {
   eventAddress: "",
   eventWhenEn: "",
   eventWhenEs: "",
+  eventHoursEn: "",
+  eventHoursEs: "",
   donateUrl: null as string | null,
   donateTextEn: "",
   donateTextEs: "",

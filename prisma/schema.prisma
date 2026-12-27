@@ -63,11 +63,13 @@ model SiteContent {
   statementEs    String   @default("") @db.Text
   footerCreditEn String   @default("")
   footerCreditEs String   @default("")
-  // The event section is hidden while eventAddress is empty.
+  // The visit page and its button are hidden while eventAddress is empty.
   eventVenue     String   @default("")
   eventAddress   String   @default("")
   eventWhenEn    String   @default("")
   eventWhenEs    String   @default("")
+  eventHoursEn   String   @default("") @db.Text
+  eventHoursEs   String   @default("") @db.Text
   // Donate buttons are hidden while donateUrl is null.
   donateUrl      String?
   donateTextEn   String   @default("") @db.Text

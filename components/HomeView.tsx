@@ -5,10 +5,8 @@ import Link from "next/link";
 import { useLanguage } from "./LanguageProvider";
 import { SiteNav } from "./SiteNav";
 import { SiteFooter } from "./SiteFooter";
-import { EventSection } from "./EventSection";
 import { DonateSection } from "./DonateSection";
 import { SponsorsSection } from "./SponsorsSection";
-import { mapsUrl } from "@/lib/links";
 import type { Photo, SiteContentData, Sponsor } from "@/lib/types";
 
 export function HomeView({ content, photos, sponsors }: { content: SiteContentData; photos: Photo[]; sponsors: Sponsor[] }) {
@@ -17,7 +15,6 @@ export function HomeView({ content, photos, sponsors }: { content: SiteContentDa
   const statement = t(content.statementEn, content.statementEs)
     .split("\n\n")
     .filter(Boolean);
-  const eventWhen = t(content.eventWhenEn, content.eventWhenEs) || content.eventWhenEn || content.eventWhenEs;
   const previewPhotos = photos.slice(0, 6);
 
   return (
@@ -54,18 +51,6 @@ export function HomeView({ content, photos, sponsors }: { content: SiteContentDa
             color: "var(--paper-on-ink)",
           }}
         >
-          {content.eventAddress && (
-            <a
-              href={mapsUrl(content.eventVenue, content.eventAddress)}
-              target="_blank"
-              rel="noopener noreferrer"
-              style={{ display: "block", width: "fit-content", maxWidth: 620, background: "rgba(19,17,16,0.8)", padding: "var(--space-3) var(--space-4)", marginBottom: "var(--space-6)", fontSize: 17, lineHeight: 1.45, overflowWrap: "anywhere" }}
-            >
-              {eventWhen && <span style={{ display: "block" }}>{eventWhen}</span>}
-              {content.eventVenue && <span style={{ display: "block", fontWeight: 700 }}>{content.eventVenue}</span>}
-              <span style={{ display: "block" }}>{content.eventAddress}</span>
-            </a>
-          )}
           <div className="mono" style={{ fontSize: 13, marginBottom: "var(--space-3)", opacity: 0.75 }}>
             {t("North Carolina, 2016–2026", "Carolina del Norte, 2016–2026")}
           </div>
@@ -76,8 +61,17 @@ export function HomeView({ content, photos, sponsors }: { content: SiteContentDa
             </p>
           )}
           <div style={{ display: "flex", gap: "var(--space-4)", marginTop: "var(--space-8)", flexWrap: "wrap" }}>
-            <Link href="/exhibition" className="btn btn-signal">
-              {t("View the exhibition", "Ver la exposición")}
+            {content.eventAddress && (
+              <Link href="/visit" className="btn btn-signal">
+                {t("Visit the exhibition", "Visite la exhibición")}
+              </Link>
+            )}
+            <Link
+              href="/exhibition"
+              className={content.eventAddress ? "btn" : "btn btn-signal"}
+              style={content.eventAddress ? { borderColor: "rgba(243,242,242,0.4)", color: "var(--paper-on-ink)" } : undefined}
+            >
+              {t("View the gallery", "Ver la galería")}
             </Link>
             <Link
               href="/about"
@@ -89,8 +83,6 @@ export function HomeView({ content, photos, sponsors }: { content: SiteContentDa
           </div>
         </div>
       </section>
-
-      <EventSection content={content} />
 
       <section className="wrap statement-row" style={{ paddingBlock: "var(--space-20)" }}>
         <div style={{ maxWidth: "var(--reading-max)" }}>
