@@ -112,6 +112,10 @@ export function SponsorManager({ sponsors }: { sponsors: Sponsor[] }) {
             <p role="alert" style={{ color: "var(--signal-active)", fontSize: 14 }}>{state.error}</p>
           )}
 
+          {state && "ok" in state && !editing && !pending && (
+            <p role="status" style={{ color: "var(--ink-muted)", fontSize: 14 }}>Saved. The sponsor is live on the home page.</p>
+          )}
+
           <div style={{ display: "flex", gap: "var(--space-3)" }}>
             <button type="submit" className="btn btn-solid" disabled={pending || uploading}>
               {uploading ? "Uploading logo…" : pending ? "Saving…" : editing ? "Save changes" : "Add sponsor"}

@@ -8,6 +8,7 @@ import { SiteFooter } from "./SiteFooter";
 import { EventSection } from "./EventSection";
 import { DonateSection } from "./DonateSection";
 import { SponsorsSection } from "./SponsorsSection";
+import { mapsUrl } from "@/lib/links";
 import type { Photo, SiteContentData, Sponsor } from "@/lib/types";
 
 export function HomeView({ content, photos, sponsors }: { content: SiteContentData; photos: Photo[]; sponsors: Sponsor[] }) {
@@ -16,6 +17,7 @@ export function HomeView({ content, photos, sponsors }: { content: SiteContentDa
   const statement = t(content.statementEn, content.statementEs)
     .split("\n\n")
     .filter(Boolean);
+  const eventWhen = t(content.eventWhenEn, content.eventWhenEs) || content.eventWhenEn || content.eventWhenEs;
   const previewPhotos = photos.slice(0, 6);
 
   return (
@@ -52,6 +54,18 @@ export function HomeView({ content, photos, sponsors }: { content: SiteContentDa
             color: "var(--paper-on-ink)",
           }}
         >
+          {content.eventAddress && (
+            <a
+              href={mapsUrl(content.eventVenue, content.eventAddress)}
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{ display: "block", width: "fit-content", maxWidth: 620, background: "rgba(19,17,16,0.8)", padding: "var(--space-3) var(--space-4)", marginBottom: "var(--space-6)", fontSize: 17, lineHeight: 1.45, overflowWrap: "anywhere" }}
+            >
+              {eventWhen && <span style={{ display: "block" }}>{eventWhen}</span>}
+              {content.eventVenue && <span style={{ display: "block", fontWeight: 700 }}>{content.eventVenue}</span>}
+              <span style={{ display: "block" }}>{content.eventAddress}</span>
+            </a>
+          )}
           <div className="mono" style={{ fontSize: 13, marginBottom: "var(--space-3)", opacity: 0.75 }}>
             {t("North Carolina, 2016–2026", "Carolina del Norte, 2016–2026")}
           </div>
